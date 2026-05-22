@@ -1,0 +1,17 @@
+name,watts
+TV,60
+Fan,75
+Freezer,250
+Laptop,90
+Light,12
+AC_1Ton,1200
+AC_1.5Ton,1500
+AC_2Ton,2000
+Refrigerator,300
+DeepFreezer,350
+Iron,1000
+Microwave,1200
+WaterPump,800
+PhoneCharger,10
+Decoder,20
+Router,15

@@ -1,0 +1,4 @@
+name,capacity_kw,voltage,type,price
+Sunsynk 5kW,5,48,Hybrid,2100000
+Deye 8kW,8,48,Hybrid,3200000
+Growatt 3kW,3,24,Off-grid,950000

@@ -1,0 +1,5 @@
+name,voltage,capacity_ah,type,price
+Hubble 5.5kWh,48,110,Lithium,1450000
+Pylontech US3000,48,74,Lithium,1300000
+Tubular 220Ah,12,220,Lead Acid,320000
+

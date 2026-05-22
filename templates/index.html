@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Solar Quotation Pro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {margin:0;padding:0;box-sizing:border-box;font-family:Inter;}
+
+body {
+    background:#0f172a;
+    color:#e5e7eb;
+    padding:30px;
+}
+
+.container {
+    max-width:1000px;
+    margin:auto;
+    background:#111827;
+    padding:25px;
+    border-radius:16px;
+}
+
+h2 {color:#38bdf8;margin-bottom:20px;}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+input {
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #334155;
+    background:#0b1220;
+    color:white;
+}
+
+.card {
+    background:#0b1220;
+    padding:12px;
+    border-radius:12px;
+}
+
+button {
+    width:100%;
+    padding:14px;
+    margin-top:20px;
+    background:linear-gradient(135deg,#38bdf8,#2563eb);
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#result {
+    margin-top:20px;
+    background:#0b1220;
+    padding:20px;
+    border-radius:12px;
+}
+
+.result-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.box {
+    background:#111827;
+    padding:12px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>⚡ Solar Quotation Pro</h2>
+
+<div class="grid">
+<input id="name" placeholder="Customer Name">
+<input id="phone" placeholder="Phone Number">
+</div>
+
+<br>
+
+<div class="grid">
+<div class="card"><label>TV</label><input id="tv" type="number" value="0"></div>
+<div class="card"><label>Fan</label><input id="fan" type="number" value="0"></div>
+<div class="card"><label>Freezer</label><input id="freezer" type="number" value="0"></div>
+<div class="card"><label>Light</label><input id="light" type="number" value="0"></div>
+</div>
+
+<br>
+<input id="hours" type="number" value="5" placeholder="Hours of Use">
+
+<button onclick="generate()">Generate Quotation</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+
+async function generate(){
+
+const items = [
+ {name:"TV", qty:+tv.value||0, watt:35},
+ {name:"Fan", qty:+fan.value||0, watt:45},
+ {name:"Freezer", qty:+freezer.value||0, watt:150},
+ {name:"Light", qty:+light.value||0, watt:8}
+];
+
+const res = await fetch("/calculate", {
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body: JSON.stringify({
+customer:{name:name.value, phone:phone.value},
+items,
+hours:+hours.value
+})
+});
+
+const data = await res.json();
+
+result.innerHTML = `
+<h3 style="color:#38bdf8;">Quotation Summary</h3>
+
+<div class="result-grid">
+
+<div class="box"><b>Total Load</b><br>${data.load_watts} W</div>
+
+<div class="box"><b>Total Energy</b><br>${data.total_energy_wh} Wh<br>${data.total_energy_kwh} kWh</div>
+
+<div class="box"><b>Inverter</b><br>${data.inverter.inverter_size_kw} kW</div>
+
+<div class="box"><b>Battery</b><br>${data.battery.battery_voltage}V ${data.battery.battery_capacity_ah}Ah</div>
+
+<div class="box"><b>Panels</b><br>${data.panel.panel_watt}W × ${data.panel.num_panels}</div>
+
+</div>
+
+<br>
+
+<h3 style="color:#38bdf8;">💰 Pricing Breakdown</h3>
+
+<div class="box">
+Panel Cost: ₦${data.pricing.panels_cost}<br>
+Battery Cost: ₦${data.pricing.battery_cost}<br>
+Inverter Cost: ₦${data.pricing.inverter_cost}<br>
+Accessories: ₦${data.pricing.accessories_cost}<br>
+<hr style="margin:10px 0;border:1px solid #1f2937;">
+<h2>Total: ₦${data.pricing.grand_total}</h2>
+</div>
+
+<br>
+<a href="/quotations/${data.pdf}" style="color:#38bdf8;">Download PDF</a>
+`;
+
+}
+
+</script>
+
+</body>
+</html>
