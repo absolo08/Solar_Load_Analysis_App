@@ -1,170 +1,1608 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
 <title>Solar Quotation Pro</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link
+href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
 
 <style>
-* {margin:0;padding:0;box-sizing:border-box;font-family:Inter;}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Inter, sans-serif;
+}
+
 
 body {
-    background:#0f172a;
-    color:#e5e7eb;
-    padding:30px;
+
+    background: #0f172a;
+
+    color: #e5e7eb;
+
+    padding: 25px;
 }
+
 
 .container {
-    max-width:1000px;
-    margin:auto;
-    background:#111827;
-    padding:25px;
-    border-radius:16px;
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    background: #111827;
+
+    padding: 25px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.35);
 }
 
-h2 {color:#38bdf8;margin-bottom:20px;}
+
+.header {
+
+    margin-bottom: 25px;
+}
+
+
+.header h1 {
+
+    color: #38bdf8;
+
+    font-size: 28px;
+
+    margin-bottom: 8px;
+}
+
+
+.header p {
+
+    color: #94a3b8;
+}
+
+
+.section {
+
+    margin-top: 22px;
+
+    background: #0b1220;
+
+    padding: 20px;
+
+    border-radius: 14px;
+}
+
+
+.section h2 {
+
+    color: #38bdf8;
+
+    font-size: 18px;
+
+    margin-bottom: 15px;
+}
+
 
 .grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:15px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(200px, 1fr)
+        );
+
+    gap: 15px;
 }
 
-input {
-    width:100%;
-    padding:12px;
-    border-radius:10px;
-    border:1px solid #334155;
-    background:#0b1220;
-    color:white;
+
+label {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #cbd5e1;
+
+    font-size: 13px;
 }
 
-.card {
-    background:#0b1220;
-    padding:12px;
-    border-radius:12px;
+
+input,
+select {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border-radius: 9px;
+
+    border: 1px solid #334155;
+
+    background: #111827;
+
+    color: white;
+
+    outline: none;
 }
 
-button {
-    width:100%;
-    padding:14px;
-    margin-top:20px;
-    background:linear-gradient(135deg,#38bdf8,#2563eb);
-    color:white;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
+
+input:focus,
+select:focus {
+
+    border-color: #38bdf8;
 }
+
+
+.appliance-row {
+
+    display: grid;
+
+    grid-template-columns:
+        2fr 1fr 1fr auto;
+
+    gap: 10px;
+
+    margin-bottom: 10px;
+
+    align-items: end;
+}
+
+
+.remove-btn {
+
+    background: #dc2626;
+
+    border: none;
+
+    color: white;
+
+    padding: 12px;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+}
+
+
+.add-btn {
+
+    background: #334155;
+
+    border: none;
+
+    color: white;
+
+    padding: 11px 15px;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    margin-top: 8px;
+}
+
+
+.calculate-btn {
+
+    width: 100%;
+
+    padding: 16px;
+
+    margin-top: 20px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            135deg,
+            #38bdf8,
+            #2563eb
+        );
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 700;
+}
+
+
+.calculate-btn:hover {
+
+    opacity: .9;
+}
+
+
+#loading {
+
+    display: none;
+
+    text-align: center;
+
+    margin-top: 15px;
+
+    color: #38bdf8;
+}
+
+
+#error {
+
+    display: none;
+
+    margin-top: 15px;
+
+    padding: 12px;
+
+    border-radius: 9px;
+
+    background: #451a1a;
+
+    color: #fca5a5;
+}
+
 
 #result {
-    margin-top:20px;
-    background:#0b1220;
-    padding:20px;
-    border-radius:12px;
+
+    display: none;
+
+    margin-top: 25px;
 }
+
 
 .result-grid {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(220px, 1fr)
+        );
+
+    gap: 12px;
 }
 
-.box {
-    background:#111827;
-    padding:12px;
-    border-radius:10px;
+
+.result-card {
+
+    background: #111827;
+
+    padding: 18px;
+
+    border-radius: 12px;
+
+    border: 1px solid #1e293b;
 }
+
+
+.result-card h3 {
+
+    color: #94a3b8;
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+}
+
+
+.result-card .value {
+
+    color: white;
+
+    font-size: 20px;
+
+    font-weight: 700;
+}
+
+
+.recommendation {
+
+    margin-top: 20px;
+
+    background: #111827;
+
+    padding: 20px;
+
+    border-radius: 12px;
+}
+
+
+.recommendation h3 {
+
+    color: #38bdf8;
+
+    margin-bottom: 12px;
+}
+
+
+.recommendation p {
+
+    margin: 7px 0;
+
+    color: #cbd5e1;
+}
+
+
+.status {
+
+    padding: 14px;
+
+    margin-top: 20px;
+
+    border-radius: 10px;
+
+    font-weight: 700;
+
+    text-align: center;
+}
+
+
+.status.good {
+
+    background: #052e16;
+
+    color: #86efac;
+}
+
+
+.status.warning {
+
+    background: #451a03;
+
+    color: #fdba74;
+}
+
+
+.pricing {
+
+    margin-top: 20px;
+
+    background: #111827;
+
+    padding: 20px;
+
+    border-radius: 12px;
+}
+
+
+.pricing-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 9px 0;
+
+    border-bottom: 1px solid #1e293b;
+}
+
+
+.total {
+
+    font-size: 24px;
+
+    font-weight: 800;
+
+    color: #38bdf8;
+
+    margin-top: 15px;
+}
+
+
+.pdf-btn {
+
+    display: block;
+
+    text-align: center;
+
+    margin-top: 15px;
+
+    padding: 13px;
+
+    background: #16a34a;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 9px;
+
+    font-weight: 700;
+}
+
+
+.appliance-summary {
+
+    margin-top: 15px;
+
+    overflow-x: auto;
+}
+
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+
+th,
+td {
+
+    padding: 10px;
+
+    border-bottom: 1px solid #1e293b;
+
+    text-align: left;
+}
+
+
+th {
+
+    color: #38bdf8;
+
+    font-size: 13px;
+}
+
+
+td {
+
+    color: #cbd5e1;
+
+    font-size: 13px;
+}
+
+
+@media(max-width: 650px) {
+
+    .appliance-row {
+
+        grid-template-columns: 1fr;
+    }
+
+    body {
+
+        padding: 10px;
+    }
+
+    .container {
+
+        padding: 15px;
+    }
+
+}
+
 </style>
+
 </head>
+
 
 <body>
 
+
 <div class="container">
-<h2>⚡ Solar Quotation Pro</h2>
+
+
+<div class="header">
+
+<h1>⚡ Solar Quotation Pro</h1>
+
+<p>
+Automatic Solar Load Analysis,
+System Sizing & Quotation
+</p>
+
+</div>
+
+
+<!-- CUSTOMER -->
+
+<div class="section">
+
+<h2>Customer Information</h2>
 
 <div class="grid">
-<input id="name" placeholder="Customer Name">
-<input id="phone" placeholder="Phone Number">
+
+<div>
+
+<label>Customer Name</label>
+
+<input
+id="customerName"
+placeholder="Enter customer name"
+>
+
 </div>
 
-<br>
+
+<div>
+
+<label>Phone Number</label>
+
+<input
+id="customerPhone"
+placeholder="Enter phone number"
+>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- SETTINGS -->
+
+<div class="section">
+
+<h2>System Requirements</h2>
 
 <div class="grid">
-<div class="card"><label>TV</label><input id="tv" type="number" value="0"></div>
-<div class="card"><label>Fan</label><input id="fan" type="number" value="0"></div>
-<div class="card"><label>Freezer</label><input id="freezer" type="number" value="0"></div>
-<div class="card"><label>Light</label><input id="light" type="number" value="0"></div>
+
+<div>
+
+<label>Desired Backup Hours</label>
+
+<input
+id="backupHours"
+type="number"
+value="8"
+min="1"
+step="0.5"
+>
+
 </div>
 
-<br>
-<input id="hours" type="number" value="5" placeholder="Hours of Use">
 
-<button onclick="generate()">Generate Quotation</button>
+<div>
 
-<div id="result"></div>
+<label>Peak Sun Hours</label>
+
+<input
+id="sunHours"
+type="number"
+value="4.5"
+min="1"
+step="0.1"
+>
+
 </div>
 
-<script>
 
-async function generate(){
+<div>
 
-const items = [
- {name:"TV", qty:+tv.value||0, watt:35},
- {name:"Fan", qty:+fan.value||0, watt:45},
- {name:"Freezer", qty:+freezer.value||0, watt:150},
- {name:"Light", qty:+light.value||0, watt:8}
-];
+<label>Accessories / Installation Cost</label>
 
-const res = await fetch("/calculate", {
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body: JSON.stringify({
-customer:{name:name.value, phone:phone.value},
-items,
-hours:+hours.value
-})
-});
+<input
+id="accessories"
+type="number"
+value="0"
+min="0"
+>
 
-const data = await res.json();
+</div>
 
-result.innerHTML = `
-<h3 style="color:#38bdf8;">Quotation Summary</h3>
+</div>
+
+</div>
+
+
+<!-- APPLIANCES -->
+
+<div class="section">
+
+<h2>Customer Load</h2>
+
+<div id="applianceContainer"></div>
+
+
+<button
+class="add-btn"
+onclick="addAppliance()"
+>
++ Add Appliance
+</button>
+
+
+<button
+class="calculate-btn"
+onclick="generateQuotation()"
+>
+⚡ ANALYZE LOAD & GENERATE SYSTEM
+</button>
+
+
+<div id="loading">
+Calculating system...
+</div>
+
+
+<div id="error"></div>
+
+</div>
+
+
+<!-- RESULTS -->
+
+<div id="result">
+
+
+<div class="section">
+
+<h2>Load Analysis</h2>
+
 
 <div class="result-grid">
 
-<div class="box"><b>Total Load</b><br>${data.load_watts} W</div>
 
-<div class="box"><b>Total Energy</b><br>${data.total_energy_wh} Wh<br>${data.total_energy_kwh} kWh</div>
+<div class="result-card">
 
-<div class="box"><b>Inverter</b><br>${data.inverter.inverter_size_kw} kW</div>
+<h3>Connected Load</h3>
 
-<div class="box"><b>Battery</b><br>${data.battery.battery_voltage}V ${data.battery.battery_capacity_ah}Ah</div>
-
-<div class="box"><b>Panels</b><br>${data.panel.panel_watt}W × ${data.panel.num_panels}</div>
+<div
+class="value"
+id="resultLoad"
+>
+0 W
+</div>
 
 </div>
 
-<br>
 
-<h3 style="color:#38bdf8;">💰 Pricing Breakdown</h3>
+<div class="result-card">
 
-<div class="box">
-Panel Cost: ₦${data.pricing.panels_cost}<br>
-Battery Cost: ₦${data.pricing.battery_cost}<br>
-Inverter Cost: ₦${data.pricing.inverter_cost}<br>
-Accessories: ₦${data.pricing.accessories_cost}<br>
-<hr style="margin:10px 0;border:1px solid #1f2937;">
-<h2>Total: ₦${data.pricing.grand_total}</h2>
+<h3>Daily Energy</h3>
+
+<div
+class="value"
+id="resultEnergy"
+>
+0 kWh
 </div>
 
-<br>
-<a href="/quotations/${data.pdf}" style="color:#38bdf8;">Download PDF</a>
-`;
+</div>
+
+
+<div class="result-card">
+
+<h3>Required PV</h3>
+
+<div
+class="value"
+id="resultPV"
+>
+0 kWp
+</div>
+
+</div>
+
+
+<div class="result-card">
+
+<h3>Backup</h3>
+
+<div
+class="value"
+id="resultBackup"
+>
+0 hrs
+</div>
+
+</div>
+
+
+</div>
+
+
+<div
+class="appliance-summary"
+id="applianceSummary"
+>
+</div>
+
+
+</div>
+
+
+<!-- RECOMMENDATION -->
+
+<div class="section">
+
+<h2>Recommended System</h2>
+
+
+<div class="recommendation">
+
+<h3>🔌 Inverter</h3>
+
+<p id="inverterResult"></p>
+
+</div>
+
+
+<div class="recommendation">
+
+<h3>🔋 Battery</h3>
+
+<p id="batteryResult"></p>
+
+</div>
+
+
+<div class="recommendation">
+
+<h3>☀️ Solar Panels</h3>
+
+<p id="solarResult"></p>
+
+</div>
+
+
+<div
+id="systemStatus"
+class="status"
+>
+</div>
+
+
+</div>
+
+
+<!-- PRICING -->
+
+<div class="section">
+
+<h2>Quotation</h2>
+
+
+<div class="pricing">
+
+
+<div class="pricing-row">
+
+<span>Solar Panels</span>
+
+<strong id="panelCost">
+₦0
+</strong>
+
+</div>
+
+
+<div class="pricing-row">
+
+<span>Battery</span>
+
+<strong id="batteryCost">
+₦0
+</strong>
+
+</div>
+
+
+<div class="pricing-row">
+
+<span>Inverter</span>
+
+<strong id="inverterCost">
+₦0
+</strong>
+
+</div>
+
+
+<div class="pricing-row">
+
+<span>Accessories / Installation</span>
+
+<strong id="accessoriesCost">
+₦0
+</strong>
+
+</div>
+
+
+<div class="total">
+
+Total:
+
+<span id="grandTotal">
+₦0
+</span>
+
+</div>
+
+
+<a
+id="pdfLink"
+class="pdf-btn"
+target="_blank"
+>
+📄 Download PDF Quotation
+</a>
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<script>
+
+
+let appliances = [];
+
+
+// ======================================================
+// LOAD APPLIANCES
+// ======================================================
+
+async function loadAppliances() {
+
+    try {
+
+        const response =
+            await fetch("/api/appliances");
+
+        const data =
+            await response.json();
+
+        if (!data.success) {
+
+            showError(
+                data.error
+            );
+
+            return;
+        }
+
+        appliances =
+            data.appliances;
+
+        addAppliance();
+
+    }
+
+    catch(error) {
+
+        showError(
+            "Could not load appliance database."
+        );
+
+    }
 
 }
 
+
+// ======================================================
+// ADD APPLIANCE
+// ======================================================
+
+function addAppliance() {
+
+    const container =
+        document.getElementById(
+            "applianceContainer"
+        );
+
+
+    const row =
+        document.createElement(
+            "div"
+        );
+
+    row.className =
+        "appliance-row";
+
+
+    let options =
+        '<option value="">Select appliance</option>';
+
+
+    appliances.forEach(
+        appliance => {
+
+            options += `
+                <option
+                    value="${appliance.name}"
+                >
+                    ${appliance.display_name}
+                    (${appliance.watts} W)
+                </option>
+            `;
+
+        }
+    );
+
+
+    row.innerHTML = `
+
+        <div>
+
+            <label>Appliance</label>
+
+            <select class="appliance-name">
+
+                ${options}
+
+            </select>
+
+        </div>
+
+
+        <div>
+
+            <label>Quantity</label>
+
+            <input
+                class="appliance-qty"
+                type="number"
+                value="1"
+                min="0"
+            >
+
+        </div>
+
+
+        <div>
+
+            <label>Hours / Day</label>
+
+            <input
+                class="appliance-hours"
+                type="number"
+                value="1"
+                min="0"
+                max="24"
+                step="0.5"
+            >
+
+        </div>
+
+
+        <button
+            class="remove-btn"
+            onclick="removeAppliance(this)"
+        >
+            Remove
+        </button>
+
+    `;
+
+
+    container.appendChild(row);
+
+}
+
+
+// ======================================================
+// REMOVE
+// ======================================================
+
+function removeAppliance(button) {
+
+    button
+        .parentElement
+        .remove();
+
+}
+
+
+// ======================================================
+// ERROR
+// ======================================================
+
+function showError(message) {
+
+    const error =
+        document.getElementById(
+            "error"
+        );
+
+    error.innerText =
+        message;
+
+    error.style.display =
+        "block";
+
+}
+
+
+// ======================================================
+// FORMAT MONEY
+// ======================================================
+
+function money(value) {
+
+    return "₦" +
+        Number(value || 0)
+        .toLocaleString(
+            "en-NG",
+            {
+                maximumFractionDigits: 0
+            }
+        );
+
+}
+
+
+// ======================================================
+// GENERATE
+// ======================================================
+
+async function generateQuotation() {
+
+
+    document.getElementById(
+        "error"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "loading"
+    ).style.display =
+        "block";
+
+
+    document.getElementById(
+        "result"
+    ).style.display =
+        "none";
+
+
+    const rows =
+        document.querySelectorAll(
+            ".appliance-row"
+        );
+
+
+    const items = [];
+
+
+    rows.forEach(
+        row => {
+
+            const name =
+                row.querySelector(
+                    ".appliance-name"
+                ).value;
+
+
+            const qty =
+                Number(
+                    row.querySelector(
+                        ".appliance-qty"
+                    ).value
+                );
+
+
+            const hours =
+                Number(
+                    row.querySelector(
+                        ".appliance-hours"
+                    ).value
+                );
+
+
+            if (
+                name &&
+                qty > 0 &&
+                hours > 0
+            ) {
+
+                items.push({
+                    name: name,
+                    qty: qty,
+                    hours: hours
+                });
+
+            }
+
+        }
+    );
+
+
+    if (items.length === 0) {
+
+        document.getElementById(
+            "loading"
+        ).style.display =
+            "none";
+
+
+        showError(
+            "Please add at least one appliance."
+        );
+
+        return;
+
+    }
+
+
+    const payload = {
+
+        customer: {
+
+            name:
+                document.getElementById(
+                    "customerName"
+                ).value,
+
+            phone:
+                document.getElementById(
+                    "customerPhone"
+                ).value
+
+        },
+
+
+        items: items,
+
+
+        backup_hours:
+            Number(
+                document.getElementById(
+                    "backupHours"
+                ).value
+            ),
+
+
+        sun_hours:
+            Number(
+                document.getElementById(
+                    "sunHours"
+                ).value
+            ),
+
+
+        accessories:
+            Number(
+                document.getElementById(
+                    "accessories"
+                ).value
+            )
+
+    };
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/calculate",
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify(
+                            payload
+                        )
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        document.getElementById(
+            "loading"
+        ).style.display =
+            "none";
+
+
+        if (!response.ok ||
+            !data.success) {
+
+            showError(
+                data.error ||
+                "Calculation failed."
+            );
+
+            return;
+
+        }
+
+
+        displayResults(data);
+
+    }
+
+
+    catch(error) {
+
+        document.getElementById(
+            "loading"
+        ).style.display =
+            "none";
+
+
+        showError(
+            "Could not connect to the server."
+        );
+
+        console.error(error);
+
+    }
+
+}
+
+
+// ======================================================
+// DISPLAY RESULTS
+// ======================================================
+
+function displayResults(data) {
+
+
+    document.getElementById(
+        "result"
+    ).style.display =
+        "block";
+
+
+    // LOAD
+
+    document.getElementById(
+        "resultLoad"
+    ).innerText =
+        Number(
+            data.load.total_watts
+        ).toLocaleString() +
+        " W";
+
+
+    document.getElementById(
+        "resultEnergy"
+    ).innerText =
+        data.load.total_energy_kwh +
+        " kWh";
+
+
+    document.getElementById(
+        "resultPV"
+    ).innerText =
+        data.solar.required_pv_kw +
+        " kWp";
+
+
+    document.getElementById(
+        "resultBackup"
+    ).innerText =
+        data.battery.backup_hours +
+        " hrs";
+
+
+    // ==================================================
+    // APPLIANCE TABLE
+    // ==================================================
+
+    let table = `
+
+        <table>
+
+        <thead>
+
+        <tr>
+
+            <th>Appliance</th>
+
+            <th>Qty</th>
+
+            <th>Watts</th>
+
+            <th>Hours</th>
+
+            <th>Energy</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+    `;
+
+
+    data.load.details.forEach(
+        item => {
+
+            table += `
+
+                <tr>
+
+                    <td>
+                        ${item.display_name}
+                    </td>
+
+                    <td>
+                        ${item.qty}
+                    </td>
+
+                    <td>
+                        ${item.watts_each} W
+                    </td>
+
+                    <td>
+                        ${item.hours}
+                    </td>
+
+                    <td>
+                        ${item.energy_kwh}
+                        kWh
+                    </td>
+
+                </tr>
+
+            `;
+
+        }
+    );
+
+
+    table += `
+
+        </tbody>
+
+        </table>
+
+    `;
+
+
+    document.getElementById(
+        "applianceSummary"
+    ).innerHTML =
+        table;
+
+
+    // ==================================================
+    // INVERTER
+    // ==================================================
+
+    document.getElementById(
+        "inverterResult"
+    ).innerHTML = `
+
+        <strong>
+            ${data.inverter.name}
+        </strong>
+        <br>
+
+        Capacity:
+        ${data.inverter.capacity_kw} kW
+
+        <br>
+
+        System Voltage:
+        ${data.inverter.voltage} V
+
+        <br>
+
+        Required:
+        ${data.inverter.required_kw} kW
+
+    `;
+
+
+    // ==================================================
+    // BATTERY
+    // ==================================================
+
+    document.getElementById(
+        "batteryResult"
+    ).innerHTML = `
+
+        <strong>
+            ${data.battery.total_units}
+            ×
+            ${data.battery.name}
+        </strong>
+
+        <br>
+
+        Battery Type:
+        ${data.battery.type}
+
+        <br>
+
+        Configuration:
+        ${data.battery.series_count}S ×
+        ${data.battery.parallel_count}P
+
+        <br>
+
+        Nominal Capacity:
+        ${data.battery.nominal_bank_kwh}
+        kWh
+
+        <br>
+
+        Usable Capacity:
+        ${data.battery.usable_bank_kwh}
+        kWh
+
+        <br>
+
+        Required:
+        ${data.battery.required_kwh}
+        kWh
+
+    `;
+
+
+    // ==================================================
+    // SOLAR
+    // ==================================================
+
+    document.getElementById(
+        "solarResult"
+    ).innerHTML = `
+
+        <strong>
+            ${data.solar.number_of_panels}
+            ×
+            ${data.solar.name}
+        </strong>
+
+        <br>
+
+        Panel Size:
+        ${data.solar.wattage} W
+
+        <br>
+
+        Total PV:
+        ${data.solar.actual_pv_kw}
+        kWp
+
+        <br>
+
+        Required PV:
+        ${data.solar.required_pv_kw}
+        kWp
+
+        <br>
+
+        ${data.solar.pv_message}
+
+    `;
+
+
+    // ==================================================
+    // STATUS
+    // ==================================================
+
+    const status =
+        document.getElementById(
+            "systemStatus"
+        );
+
+
+    if (
+        data.status ===
+        "SUITABLE"
+    ) {
+
+        status.className =
+            "status good";
+
+        status.innerText =
+            "✓ SYSTEM IS SUITABLE";
+
+    }
+
+    else {
+
+        status.className =
+            "status warning";
+
+        status.innerText =
+            "⚠ SYSTEM REQUIRES ENGINEERING REVIEW";
+
+    }
+
+
+    // ==================================================
+    // PRICING
+    // ==================================================
+
+    document.getElementById(
+        "panelCost"
+    ).innerText =
+        money(
+            data.pricing.panel_cost
+        );
+
+
+    document.getElementById(
+        "batteryCost"
+    ).innerText =
+        money(
+            data.pricing.battery_cost
+        );
+
+
+    document.getElementById(
+        "inverterCost"
+    ).innerText =
+        money(
+            data.pricing.inverter_cost
+        );
+
+
+    document.getElementById(
+        "accessoriesCost"
+    ).innerText =
+        money(
+            data.pricing.accessories_cost
+        );
+
+
+    document.getElementById(
+        "grandTotal"
+    ).innerText =
+        money(
+            data.pricing.grand_total
+        );
+
+
+    // ==================================================
+    // PDF
+    // ==================================================
+
+    document.getElementById(
+        "pdfLink"
+    ).href =
+        "/quotations/" +
+        data.pdf;
+
+
+}
+
+
+// ======================================================
+// START
+// ======================================================
+
+loadAppliances();
+
 </script>
 
+
 </body>
+
 </html>
